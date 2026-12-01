@@ -25,7 +25,7 @@ pub enum ListSessionsError {
 
 impl Window {
     pub(crate) fn object_path(&self) -> StackString<20> {
-        unsafe { format!(20; "/Windows/{}", self.id).unwrap_unchecked() }
+        unsafe { format!("/Windows/{}", self.id).unwrap_unchecked() }
     }
 
     pub async fn sessions(&self) -> Result<impl Iterator<Item = Session>, ListSessionsError> {

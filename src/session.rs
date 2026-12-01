@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use crate::window::Window;
-use heapless::format;
+use heapless::{String as StackString, format};
 use procfs::{ProcError, process::Process};
 use snafu::{ResultExt, Snafu};
 use std::path::PathBuf;
@@ -16,6 +16,10 @@ pub struct Session {
 }
 
 impl Session {
+    pub(crate) fn object_path(&self) -> StackString<21> {
+        unsafe { format!("/Sessions/{}", self.id).unwrap_unchecked() }
+    }
+
     pub async fn set_current_session(&self) -> zbus::Result<()> {
         self.window
             .service
@@ -33,13 +37,12 @@ impl Session {
     }
 
     pub async fn pid(&self) -> zbus::Result<i32> {
-        let object_path = unsafe { format!(21; "/Sessions/{}", self.id).unwrap_unchecked() };
         self.window
             .service
             .conn
             .call_method(
                 Some(self.window.service.name.as_ref()),
-                object_path.as_str(),
+                self.object_path().as_str(),
                 Some("org.kde.konsole.Session"),
                 "processId",
                 &(),
