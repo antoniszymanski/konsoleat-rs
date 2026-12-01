@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use crate::{service::Service, session::Session};
-use heapless::{String as StackString, format};
+use heapless::format;
 use snafu::{ResultExt, Snafu};
 use std::{num::ParseIntError, path::Path};
 
@@ -24,7 +24,7 @@ pub enum ListSessionsError {
 }
 
 impl Window {
-    pub(crate) fn object_path(&self) -> StackString<20> {
+    pub(crate) fn object_path(&self) -> heapless::String<20> {
         unsafe { format!("/Windows/{}", self.id).unwrap_unchecked() }
     }
 

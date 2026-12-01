@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use crate::window::Window;
-use heapless::{String as StackString, format};
+use heapless::format;
 use procfs::{ProcError, process::Process};
 use snafu::{ResultExt, Snafu};
 use std::path::PathBuf;
@@ -16,7 +16,7 @@ pub struct Session {
 }
 
 impl Session {
-    pub(crate) fn object_path(&self) -> StackString<21> {
+    pub(crate) fn object_path(&self) -> heapless::String<21> {
         unsafe { format!("/Sessions/{}", self.id).unwrap_unchecked() }
     }
 
