@@ -16,7 +16,7 @@ pub struct Session {
 }
 
 impl Session {
-    pub(crate) fn object_path(&self) -> heapless::String<21> {
+    pub(crate) fn object_path(&self) -> heapless::String<21, u8> {
         unsafe { format!("/Sessions/{}", self.id).unwrap_unchecked() }
     }
 

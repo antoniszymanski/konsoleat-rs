@@ -24,7 +24,7 @@ pub enum ListSessionsError {
 }
 
 impl Window {
-    pub(crate) fn object_path(&self) -> heapless::String<20> {
+    pub(crate) fn object_path(&self) -> heapless::String<20, u8> {
         unsafe { format!("/Windows/{}", self.id).unwrap_unchecked() }
     }
 
