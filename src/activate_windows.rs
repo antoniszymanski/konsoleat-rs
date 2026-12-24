@@ -32,11 +32,19 @@ struct ActivateWindowsTemplate {
 pub async fn activate_windows(conn: &Connection, pid: u32) -> Result<(), ActivateWindowsError> {
     let mut file = tempfile().context(CreateTempfileCtx)?;
     ActivateWindowsTemplate { pid }.write_into(&mut file).context(RenderTemplateCtx)?;
-    let temp_path = unsafe { format!(30; u8; "/proc/{}/fd/{}", process::id(), file.as_raw_fd()).unwrap_unchecked() };
+    let temp_path = fd_path(file.as_raw_fd());
     let script_id = load_script(conn, Path::new(temp_path.as_str())).await.context(LoadScriptCtx)?;
-    let object_path = unsafe { format!(28; u8; "/Scripting/Script{script_id}").unwrap_unchecked() };
+    let object_path = script_object_path(script_id);
     run_script(conn, &object_path).await.context(RunScriptCtx)?;
     stop_script(conn, &object_path).await.context(StopScriptCtx)
+}
+
+fn fd_path(fd: i32) -> heapless::String<30, u8> {
+    unsafe { format!("/proc/{}/fd/{}", process::id(), fd).unwrap_unchecked() }
+}
+
+fn script_object_path(script_id: i32) -> heapless::String<28, u8> {
+    unsafe { format!("/Scripting/Script{script_id}").unwrap_unchecked() }
 }
 
 async fn load_script(conn: &Connection, path: &Path) -> zbus::Result<i32> {
