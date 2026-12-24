@@ -27,3 +27,4 @@ remove_dir_all = "1.0.0"
 [profile.release]
 lto = true
 codegen-units = 1
+trim-paths = "all"
