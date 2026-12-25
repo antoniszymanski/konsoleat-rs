@@ -24,6 +24,10 @@ jobs:
 
       - name: Set up Rust
         uses: moonrepo/setup-rust@v1
+        with:
+          bins: cargo-edit,cargo-outdir
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Batch changes
         uses: miniscruff/changie-action@v3
@@ -40,11 +44,6 @@ jobs:
         with:
           version: latest
           args: latest --remove-prefix
-
-      - name: Install cargo-edit and cargo-outdir
-        uses: taiki-e/install-action@v2
-        with:
-          tool: cargo-edit cargo-outdir
 
       - name: Set the version in Cargo.toml
         run: cargo set-version ${{ steps.version.outputs.output }}
@@ -105,17 +104,15 @@ jobs:
 
       - name: Set up Rust
         uses: moonrepo/setup-rust@v1
+        with:
+          bins: ${{ case(matrix.build-tool == 'cargo', ' ', matrix.build-tool) }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Download completions and man pages
         uses: actions/download-artifact@v8
         with:
           name: release-assets
-
-      - if: ${{ matrix.build-tool != 'cargo' }}
-        name: Install ${{ matrix.build-tool }}
-        uses: taiki-e/install-action@v2
-        with:
-          tool: ${{ matrix.build-tool }}
 
       - name: Compile and release
         uses: taiki-e/upload-rust-binary-action@v1
