@@ -1,3 +1,3 @@
-kind: Changed
+kind: Fixed
 body: Release builds now use sanitized source paths
 time: 2026-12-25T00:42:02.885846131+01:00
